@@ -1,0 +1,101 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Phantom+Sans:wght@400;700&family=Fira+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+	background: #0f0f0f;
+	color: #fff;
+	font-family: 'Phantom Sans', 'Fira Mono', monospace, sans-serif;
+}
+
+.glass-panel {
+	background: rgba(30, 30, 30, 0.7);
+	border-radius: 1.5rem;
+	box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(255,255,255,0.12);
+}
+
+.neon-btn {
+	background: linear-gradient(90deg, #ff0055 0%, #00ff9d 100%);
+	color: #fff;
+	font-weight: bold;
+	border-radius: 1rem;
+	box-shadow: 0 0 16px #ff0055, 0 0 32px #00ff9d;
+	transition: box-shadow 0.2s, transform 0.2s;
+	font-size: 1.2rem;
+	padding: 0.75rem 2rem;
+}
+.neon-btn:hover {
+	box-shadow: 0 0 32px #ff0055, 0 0 64px #00ff9d, 0 0 16px #f5f749;
+	transform: scale(1.05);
+}
+
+.authly-logo {
+	font-family: 'Fira Mono', monospace;
+	font-size: 2.5rem;
+	color: #ff0055;
+	text-shadow: 0 0 12px #ff0055, 0 0 24px #00e5ff;
+	letter-spacing: 0.1em;
+	animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+	from { text-shadow: 0 0 12px #ff0055, 0 0 24px #00e5ff; }
+	to { text-shadow: 0 0 32px #ff0055, 0 0 48px #00e5ff; }
+}
+
+.fade-in {
+	animation: fadeInUp 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes fadeInUp {
+	from { opacity: 0; transform: translateY(40px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.navbar {
+	background: rgba(20, 20, 20, 0.95);
+	border-bottom: 2px solid #ff0055;
+	box-shadow: 0 2px 16px #ff0055;
+	font-family: 'Fira Mono', monospace;
+}
+.navbar-link {
+	color: #fff;
+	font-weight: bold;
+	margin: 0 1.5rem;
+	text-decoration: none;
+	position: relative;
+	transition: color 0.2s;
+}
+.navbar-link:hover {
+	color: #ff0055;
+	text-shadow: 0 0 8px #ff0055;
+}
+.navbar-link::after {
+	content: '';
+	display: block;
+	width: 0;
+	height: 2px;
+	background: linear-gradient(90deg, #ff0055, #00ff9d);
+	transition: width 0.3s;
+	position: absolute;
+	left: 0;
+	bottom: -4px;
+}
+.navbar-link:hover::after {
+	width: 100%;
+}
+
+.footer {
+	background: rgba(20, 20, 20, 0.95);
+	color: #f5f749;
+	font-family: 'Fira Mono', monospace;
+	text-align: center;
+	padding: 1.5rem 0 1rem 0;
+	font-size: 1rem;
+	letter-spacing: 0.05em;
+	border-top: 2px solid #ff0055;
+}
